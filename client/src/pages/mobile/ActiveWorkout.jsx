@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Check, ChevronDown, Plus, Sparkles, Timer, Trash2, TrendingUp, Trophy } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -6,7 +6,11 @@ import ExercisePickerModal from '../../components/ExercisePickerModal';
 import ExerciseThumb from '../../components/ExerciseThumb';
 import { TimerButton } from '../../components/GenericTimer';
 import RestTimerBar from '../../components/RestTimerBar';
-import { detectWorkoutAchievements } from '../../lib/achievements';
+import {
+  buildHistoricalBests,
+  detectWorkoutAchievements,
+  getSetPRType
+} from '../../lib/achievements';
 import {
   computeTotals,
   formatClock,
@@ -49,6 +53,8 @@ export default function ActiveWorkout() {
   const [finishNotes, setFinishNotes] = useState('');
   const [restRemaining, setRestRemaining] = useState(0);
   const [restTotal, setRestTotal] = useState(0);
+
+  const historicalBests = useMemo(() => buildHistoricalBests(workouts), [workouts]);
 
   useEffect(() => {
     if (!ready || celebration) return;
@@ -404,12 +410,17 @@ export default function ActiveWorkout() {
                   const badge = SET_BADGE[s.type];
                   const prev = prevSets[sIdx];
                   const prevLabel = prev ? `${toDisplayWeight(prev.weight, unit)} × ${prev.reps}` : '—';
+                  const prType = getSetPRType(ex.exerciseId, s, historicalBests);
 
                   return (
                     <div
                       key={s.id}
                       className={`grid grid-cols-[36px_1fr_76px_64px_38px] gap-1.5 items-center rounded-xl px-1 py-1 transition ${
-                        s.completed ? 'bg-emerald-500/15' : ''
+                        prType
+                          ? 'bg-amber-500/15 ring-1 ring-amber-500/35'
+                          : s.completed
+                          ? 'bg-emerald-500/15'
+                          : ''
                       }`}
                     >
                       <button
@@ -423,9 +434,19 @@ export default function ActiveWorkout() {
                         {badge ? badge.label : normalCounter}
                       </button>
 
-                      <span className="text-center text-xs text-slate-400 truncate tabular-nums">
-                        {prevLabel}
-                      </span>
+                      <div className="flex flex-col items-center justify-center min-w-0">
+                        <span className="text-center text-xs text-slate-400 truncate tabular-nums">
+                          {prevLabel}
+                        </span>
+                        {prType && (
+                          <span
+                            title={prType}
+                            className="mt-0.5 inline-flex items-center gap-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 px-1.5 py-0.2 text-[9px] font-bold uppercase tracking-wider text-amber-300"
+                          >
+                            <Trophy className="w-2.5 h-2.5" /> PR
+                          </span>
+                        )}
+                      </div>
 
                       <input
                         type="number"

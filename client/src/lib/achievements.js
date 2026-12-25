@@ -1,5 +1,37 @@
 import { epley1RM } from './units';
 
+export function buildHistoricalBests(workouts = []) {
+  const bests = new Map();
+  for (const w of workouts) {
+    for (const ex of w.exercises || []) {
+      const done = (ex.sets || []).filter((s) => s.completed);
+      for (const s of done) {
+        const wt = Number(s.weight) || 0;
+        const rp = Number(s.reps) || 0;
+        const est = epley1RM(wt, rp);
+        const cur = bests.get(ex.exerciseId) || { maxWeight: 0, best1RM: 0 };
+        if (wt > cur.maxWeight) cur.maxWeight = wt;
+        if (est > cur.best1RM) cur.best1RM = est;
+        bests.set(ex.exerciseId, cur);
+      }
+    }
+  }
+  return bests;
+}
+
+export function getSetPRType(exerciseId, set, historicalBests) {
+  if (!set?.completed) return null;
+  const prev = historicalBests.get(exerciseId);
+  if (!prev) return null;
+  const wt = Number(set.weight) || 0;
+  const rp = Number(set.reps) || 0;
+  if (wt <= 0 || rp <= 0) return null;
+  if (prev.maxWeight > 0 && wt > prev.maxWeight) return 'Weight PR';
+  const est = epley1RM(wt, rp);
+  if (prev.best1RM > 0 && est > prev.best1RM + 0.2) return '1RM PR';
+  return null;
+}
+
 export function detectWorkoutAchievements(workout, previousWorkouts = []) {
   const best1RM = new Map();
   const bestWeight = new Map();
