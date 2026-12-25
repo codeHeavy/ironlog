@@ -1,0 +1,15 @@
+services:
+  ironlog:
+    build: .
+    container_name: ironlog
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - DATA_DIR=/data
+    volumes:
+      - ironlog_data:/data
+    restart: unless-stopped
+
+volumes:
+  ironlog_data:
