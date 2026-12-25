@@ -1,6 +1,6 @@
 services:
   ironlog:
-    build: file:///mnt/user/data/gitrepos/ironlog.git#master
+    build: /mnt/user/appdata/ironlog-src
     container_name: ironlog
     user: "99:100"
     ports:
