@@ -20,6 +20,14 @@ docker compose up -d --build
 
 > **Tip for iOS/Android PWA install**: Serve over HTTPS (e.g., via Tailscale Serve, Caddy, or Nginx Proxy Manager) so your phone allows "Add to Home Screen" with full offline Service Worker support.
 
+## Run on Unraid
+
+Use [docker-compose.unraid.yml](docker-compose.unraid.yml) with the Unraid Compose Manager plugin:
+
+1. Create `/mnt/user/appdata/ironlog` (owned by `nobody:users`, `99:100`) and optionally copy `data/ironlog.db` into it.
+2. Adjust `TZ` and the host port (`3055:3001` by default) in `docker-compose.unraid.yml` if needed.
+3. Run `docker compose -f docker-compose.unraid.yml up -d --build`.
+
 ## Local Development
 
 ```bash

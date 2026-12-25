@@ -1,0 +1,17 @@
+services:
+  ironlog:
+    build: .
+    container_name: ironlog
+    user: "99:100"
+    ports:
+      - "3055:3001"
+    environment:
+      - PORT=3001
+      - DATA_DIR=/data
+      - TZ=America/Los_Angeles
+    volumes:
+      - /mnt/user/appdata/ironlog:/data
+    labels:
+      - "net.unraid.docker.webui=http://[IP]:[PORT:3055]/"
+      - "net.unraid.docker.icon=https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/dumbbell.svg"
+    restart: unless-stopped
