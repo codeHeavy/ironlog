@@ -1,16 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Check, ChevronDown, Plus, Timer, Trash2, Trophy } from 'lucide-react';
+import { Check, ChevronDown, Plus, Sparkles, Timer, Trash2, TrendingUp, Trophy } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import ExercisePickerModal from '../../components/ExercisePickerModal';
 import ExerciseThumb from '../../components/ExerciseThumb';
 import { TimerButton } from '../../components/GenericTimer';
 import RestTimerBar from '../../components/RestTimerBar';
+import { detectWorkoutAchievements } from '../../lib/achievements';
 import {
   computeTotals,
   formatClock,
   formatDuration,
   formatVolume,
+  formatWeight,
   fromDisplayWeight,
   generateId,
   toDisplayWeight
@@ -26,6 +28,7 @@ const SET_BADGE = {
 export default function ActiveWorkout() {
   const {
     ready,
+    workouts,
     activeWorkout,
     setActiveWorkout,
     finishActiveWorkout,
@@ -41,13 +44,14 @@ export default function ActiveWorkout() {
   const [showPicker, setShowPicker] = useState(false);
   const [showFinish, setShowFinish] = useState(false);
   const [showDiscardConfirm, setShowDiscardConfirm] = useState(false);
+  const [celebration, setCelebration] = useState(null);
   const [finishName, setFinishName] = useState('');
   const [finishNotes, setFinishNotes] = useState('');
   const [restRemaining, setRestRemaining] = useState(0);
   const [restTotal, setRestTotal] = useState(0);
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || celebration) return;
     if (!activeWorkout) {
       navigate('/', { replace: true });
       return;
@@ -56,7 +60,7 @@ export default function ActiveWorkout() {
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
-  }, [ready, activeWorkout, navigate]);
+  }, [ready, activeWorkout, celebration, navigate]);
 
   useEffect(() => {
     if (restRemaining <= 0) return;
@@ -65,6 +69,114 @@ export default function ActiveWorkout() {
     }, 1000);
     return () => clearInterval(id);
   }, [restRemaining > 0]);
+
+  if (celebration) {
+    const { record, achievements, workoutNumber } = celebration;
+    const hasHighlights = achievements.prs.length > 0 || achievements.improvements.length > 0;
+    return (
+      <div className="min-h-screen bg-[#0b0f19] text-slate-100 max-w-xl mx-auto flex flex-col items-center justify-center p-5">
+        <div className="w-full rounded-3xl bg-gradient-to-b from-slate-900 via-slate-900 to-[#0d1424] border border-slate-800 p-6 space-y-6 shadow-2xl">
+          <div className="text-center space-y-3">
+            <div className="relative mx-auto w-20 h-20 rounded-3xl bg-gradient-to-br from-amber-400/25 via-emerald-500/20 to-blue-500/25 border border-amber-400/40 flex items-center justify-center shadow-lg shadow-amber-500/10">
+              <Trophy className="w-10 h-10 text-amber-400" />
+              <Sparkles className="w-5 h-5 text-emerald-400 absolute -top-2 -right-2 animate-pulse" />
+            </div>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-emerald-400">
+                Workout #{workoutNumber} Complete!
+              </p>
+              <h1 className="text-2xl font-extrabold text-white mt-1">{record.name}</h1>
+              <p className="text-xs text-slate-400 mt-1">
+                {achievements.prs.length > 0
+                  ? `You crushed ${achievements.prs.length} new personal ${
+                      achievements.prs.length === 1 ? 'record' : 'records'
+                    }!`
+                  : hasHighlights
+                  ? 'Strong session — you beat your numbers from last time!'
+                  : 'Another solid session in the books. Consistency wins.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2.5 text-center">
+            <div className="rounded-2xl bg-slate-950/70 border border-slate-800/80 p-3">
+              <p className="text-[10px] uppercase tracking-wider text-slate-400">Duration</p>
+              <p className="text-sm font-bold text-blue-400 mt-0.5 tabular-nums">
+                {formatDuration(record.durationSeconds)}
+              </p>
+            </div>
+            <div className="rounded-2xl bg-slate-950/70 border border-slate-800/80 p-3">
+              <p className="text-[10px] uppercase tracking-wider text-slate-400">Volume</p>
+              <p className="text-sm font-bold text-white mt-0.5 tabular-nums">
+                {formatVolume(record.totalVolume, unit)}
+              </p>
+            </div>
+            <div className="rounded-2xl bg-slate-950/70 border border-slate-800/80 p-3">
+              <p className="text-[10px] uppercase tracking-wider text-slate-400">Sets</p>
+              <p className="text-sm font-bold text-emerald-400 mt-0.5 tabular-nums">{record.totalSets}</p>
+            </div>
+          </div>
+
+          {achievements.prs.length > 0 && (
+            <div className="rounded-2xl bg-amber-500/10 border border-amber-500/30 p-4 space-y-2.5">
+              <p className="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                <Trophy className="w-3.5 h-3.5" /> New Personal Records
+              </p>
+              <div className="space-y-2">
+                {achievements.prs.map((pr, i) => (
+                  <div key={i} className="flex items-center justify-between gap-2 text-xs">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-white truncate">{pr.exerciseName}</p>
+                      <p className="text-[11px] text-amber-200/80">{pr.type}</p>
+                    </div>
+                    <span className="shrink-0 font-bold text-amber-300 tabular-nums">
+                      {formatWeight(pr.prev, unit)} → {formatWeight(pr.next, unit)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {achievements.improvements.length > 0 && (
+            <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/25 p-4 space-y-2.5">
+              <p className="text-xs font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+                <TrendingUp className="w-3.5 h-3.5" /> Progressive Overload Gains
+              </p>
+              <div className="space-y-2">
+                {achievements.improvements.map((imp, i) => (
+                  <div key={i} className="flex items-center justify-between gap-2 text-xs">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-white truncate">{imp.exerciseName}</p>
+                      <p className="text-[11px] text-emerald-200/80">{imp.label}</p>
+                    </div>
+                    {imp.isWeight && (
+                      <span className="shrink-0 font-bold text-emerald-300 tabular-nums">
+                        {formatWeight(imp.prev, unit)} → {formatWeight(imp.next, unit)}
+                      </span>
+                    )}
+                    {imp.isVolume && (
+                      <span className="shrink-0 font-bold text-emerald-300 tabular-nums">
+                        {formatVolume(imp.prev, unit)} → {formatVolume(imp.next, unit)}
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <button
+            type="button"
+            onClick={() => navigate('/history', { replace: true })}
+            className="w-full rounded-2xl bg-blue-600 hover:bg-blue-500 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 cursor-pointer"
+          >
+            Done
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   if (!activeWorkout) return null;
 
@@ -147,13 +259,20 @@ export default function ActiveWorkout() {
 
   const openFinishModal = () => {
     setFinishName(activeWorkout.name);
-    setFinishNotes(activeWorkout.notes || '');
+    setFinishNotes('');
     setShowFinish(true);
   };
 
   const confirmFinish = async () => {
-    await finishActiveWorkout(finishName, finishNotes);
-    navigate('/history', { replace: true });
+    const achievements = detectWorkoutAchievements(activeWorkout, workouts);
+    const workoutNumber = workouts.length + 1;
+    const record = await finishActiveWorkout(finishName, finishNotes);
+    setShowFinish(false);
+    if (record) {
+      setCelebration({ record, achievements, workoutNumber });
+    } else {
+      navigate('/history', { replace: true });
+    }
   };
 
   const confirmDiscard = async () => {
