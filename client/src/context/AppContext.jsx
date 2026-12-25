@@ -28,12 +28,11 @@ export function AppProvider({ children }) {
   const [isOnline, setIsOnline] = useState(typeof navigator !== 'undefined' ? navigator.onLine : true);
   const [syncState, setSyncState] = useState({ status: 'idle', pendingCount: 0, lastSyncAt: 0 });
 
-  const reloadFromLocal = useCallback(async () => {
-    const [exs, rts, wks, draft, savedSettings, queue, lastSync] = await Promise.all([
+  const reloadFromLocal = useCallback(async (includeDraft = false) => {
+    const [exs, rts, wks, savedSettings, queue, lastSync] = await Promise.all([
       getAllActive('exercises'),
       getAllActive('routines'),
       getAllActive('workouts'),
-      getMeta('activeWorkout', null),
       getMeta('settings', DEFAULT_SETTINGS),
       getSyncQueue(),
       getMeta('lastSyncAt', 0)
@@ -46,7 +45,10 @@ export function AppProvider({ children }) {
     setExercises(exs);
     setRoutines(rts);
     setWorkouts(wks);
-    setActiveWorkoutState(draft);
+    if (includeDraft) {
+      const draft = await getMeta('activeWorkout', null);
+      setActiveWorkoutState(draft);
+    }
     setSettingsState({ ...DEFAULT_SETTINGS, ...(savedSettings || {}) });
     setSyncState((prev) => ({
       ...prev,
@@ -70,7 +72,7 @@ export function AppProvider({ children }) {
   useEffect(() => {
     let mounted = true;
     (async () => {
-      await reloadFromLocal();
+      await reloadFromLocal(true);
       if (mounted) setReady(true);
       await syncNow();
     })();
@@ -165,8 +167,9 @@ export function AppProvider({ children }) {
   );
 
   const discardActiveWorkout = useCallback(async () => {
-    await setActiveWorkout(null);
-  }, [setActiveWorkout]);
+    setActiveWorkoutState(null);
+    await setMeta('activeWorkout', null);
+  }, []);
 
   const saveRoutine = useCallback(
     async (routine) => {

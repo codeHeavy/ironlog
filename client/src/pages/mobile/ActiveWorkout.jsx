@@ -40,6 +40,7 @@ export default function ActiveWorkout() {
   const [elapsed, setElapsed] = useState(0);
   const [showPicker, setShowPicker] = useState(false);
   const [showFinish, setShowFinish] = useState(false);
+  const [showDiscardConfirm, setShowDiscardConfirm] = useState(false);
   const [finishName, setFinishName] = useState('');
   const [finishNotes, setFinishNotes] = useState('');
   const [restRemaining, setRestRemaining] = useState(0);
@@ -155,11 +156,10 @@ export default function ActiveWorkout() {
     navigate('/history', { replace: true });
   };
 
-  const handleDiscard = async () => {
-    if (window.confirm('Discard this workout? Unsaved progress will be lost.')) {
-      await discardActiveWorkout();
-      navigate('/', { replace: true });
-    }
+  const confirmDiscard = async () => {
+    setShowDiscardConfirm(false);
+    await discardActiveWorkout();
+    navigate('/', { replace: true });
   };
 
   return (
@@ -416,7 +416,8 @@ export default function ActiveWorkout() {
           </button>
 
           <button
-            onClick={handleDiscard}
+            type="button"
+            onClick={() => setShowDiscardConfirm(true)}
             className="w-full rounded-2xl bg-rose-500/10 border border-rose-500/20 hover:bg-rose-500/20 py-3 text-xs font-semibold text-rose-400 cursor-pointer"
           >
             Discard Workout
@@ -435,6 +436,35 @@ export default function ActiveWorkout() {
       />
 
       {showPicker && <ExercisePickerModal onClose={() => setShowPicker(false)} onSelect={addExercises} />}
+
+      {showDiscardConfirm && (
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 p-0 sm:p-4">
+          <div className="w-full max-w-sm rounded-t-2xl sm:rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-4 shadow-2xl">
+            <div>
+              <h3 className="text-base font-bold text-white">Discard Workout?</h3>
+              <p className="text-xs text-slate-400 mt-1">
+                All logged sets in &ldquo;{activeWorkout.name}&rdquo; will be removed and cannot be undone.
+              </p>
+            </div>
+            <div className="flex gap-2.5">
+              <button
+                type="button"
+                onClick={() => setShowDiscardConfirm(false)}
+                className="flex-1 rounded-xl bg-slate-800 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-700 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={confirmDiscard}
+                className="flex-1 rounded-xl bg-rose-600 py-2.5 text-sm font-semibold text-white hover:bg-rose-500 cursor-pointer"
+              >
+                Discard
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {showFinish && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 p-0 sm:p-4">
