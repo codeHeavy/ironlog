@@ -2,7 +2,6 @@ services:
   ironlog:
     build: https://github.com/codeHeavy/ironlog.git#main
     container_name: ironlog
-    user: "99:100"
     ports:
       - "3055:3001"
     environment:
