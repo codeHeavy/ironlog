@@ -1,0 +1,1101 @@
+{
+  "customExercises": [
+    {
+      "id": "custom-incline-bench-press-dumbbell",
+      "name": "Incline Bench Press (Dumbbell)",
+      "category": "strength",
+      "equipment": "dumbbell",
+      "level": "intermediate",
+      "mechanic": "",
+      "force": "",
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [],
+      "instructions": [],
+      "images": []
+    },
+    {
+      "id": "custom-seated-shoulder-press-machine",
+      "name": "Seated Shoulder Press (Machine)",
+      "category": "strength",
+      "equipment": "machine",
+      "level": "intermediate",
+      "mechanic": "",
+      "force": "",
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [],
+      "instructions": [],
+      "images": []
+    },
+    {
+      "id": "custom-iso-lateral-chest-press-machine",
+      "name": "Iso-Lateral Chest Press (Machine)",
+      "category": "strength",
+      "equipment": "machine",
+      "level": "intermediate",
+      "mechanic": "",
+      "force": "",
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [],
+      "instructions": [],
+      "images": []
+    },
+    {
+      "id": "custom-lateral-raise-dumbbell",
+      "name": "Lateral Raise (Dumbbell)",
+      "category": "strength",
+      "equipment": "dumbbell",
+      "level": "intermediate",
+      "mechanic": "",
+      "force": "",
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [],
+      "instructions": [],
+      "images": []
+    },
+    {
+      "id": "custom-seated-chest-flys-cable",
+      "name": "Seated Chest Flys (Cable)",
+      "category": "strength",
+      "equipment": "cable",
+      "level": "intermediate",
+      "mechanic": "",
+      "force": "",
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [],
+      "instructions": [],
+      "images": []
+    },
+    {
+      "id": "custom-triceps-extension-cable",
+      "name": "Triceps Extension (Cable)",
+      "category": "strength",
+      "equipment": "cable",
+      "level": "intermediate",
+      "mechanic": "",
+      "force": "",
+      "primaryMuscles": [
+        "triceps"
+      ],
+      "secondaryMuscles": [],
+      "instructions": [],
+      "images": []
+    },
+    {
+      "id": "custom-shrug-machine",
+      "name": "Shrug (Machine)",
+      "category": "strength",
+      "equipment": "machine",
+      "level": "intermediate",
+      "mechanic": "",
+      "force": "",
+      "primaryMuscles": [
+        "traps"
+      ],
+      "secondaryMuscles": [],
+      "instructions": [],
+      "images": []
+    },
+    {
+      "id": "custom-iso-lateral-super-incline-bench-press",
+      "name": "Iso Lateral Super Incline Bench Press",
+      "category": "strength",
+      "equipment": "machine",
+      "level": "intermediate",
+      "mechanic": "",
+      "force": "",
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [],
+      "instructions": [],
+      "images": []
+    },
+    {
+      "id": "custom-lateral-raise-cable",
+      "name": "Lateral Raise (Cable)",
+      "category": "strength",
+      "equipment": "cable",
+      "level": "intermediate",
+      "mechanic": "",
+      "force": "",
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [],
+      "instructions": [],
+      "images": []
+    },
+    {
+      "id": "custom-decline-bench-press-machine",
+      "name": "Decline Bench Press (Machine)",
+      "category": "strength",
+      "equipment": "machine",
+      "level": "intermediate",
+      "mechanic": "",
+      "force": "",
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [],
+      "instructions": [],
+      "images": []
+    },
+    {
+      "id": "custom-iso-lateral-high-row-machine",
+      "name": "Iso-Lateral High Row (Machine)",
+      "category": "strength",
+      "equipment": "machine",
+      "level": "intermediate",
+      "mechanic": "",
+      "force": "",
+      "primaryMuscles": [
+        "lats"
+      ],
+      "secondaryMuscles": [],
+      "instructions": [],
+      "images": []
+    },
+    {
+      "id": "custom-bent-over-row-barbell",
+      "name": "Bent Over Row (Barbell)",
+      "category": "strength",
+      "equipment": "barbell",
+      "level": "intermediate",
+      "mechanic": "",
+      "force": "",
+      "primaryMuscles": [
+        "lats"
+      ],
+      "secondaryMuscles": [],
+      "instructions": [],
+      "images": []
+    },
+    {
+      "id": "custom-ez-bar-biceps-curl",
+      "name": "EZ Bar Biceps Curl",
+      "category": "strength",
+      "equipment": "barbell",
+      "level": "intermediate",
+      "mechanic": "",
+      "force": "",
+      "primaryMuscles": [
+        "biceps"
+      ],
+      "secondaryMuscles": [],
+      "instructions": [],
+      "images": []
+    },
+    {
+      "id": "custom-hammer-curl-cable",
+      "name": "Hammer Curl (Cable)",
+      "category": "strength",
+      "equipment": "cable",
+      "level": "intermediate",
+      "mechanic": "",
+      "force": "",
+      "primaryMuscles": [
+        "biceps"
+      ],
+      "secondaryMuscles": [],
+      "instructions": [],
+      "images": []
+    },
+    {
+      "id": "custom-lat-pulldown-cable",
+      "name": "Lat Pulldown (Cable)",
+      "category": "strength",
+      "equipment": "cable",
+      "level": "intermediate",
+      "mechanic": "",
+      "force": "",
+      "primaryMuscles": [
+        "lats"
+      ],
+      "secondaryMuscles": [],
+      "instructions": [],
+      "images": []
+    },
+    {
+      "id": "custom-seated-row-machine",
+      "name": "Seated Row (Machine)",
+      "category": "strength",
+      "equipment": "machine",
+      "level": "intermediate",
+      "mechanic": "",
+      "force": "",
+      "primaryMuscles": [
+        "lats"
+      ],
+      "secondaryMuscles": [],
+      "instructions": [],
+      "images": []
+    },
+    {
+      "id": "custom-seated-incline-curl-dumbbell",
+      "name": "Seated Incline Curl (Dumbbell)",
+      "category": "strength",
+      "equipment": "dumbbell",
+      "level": "intermediate",
+      "mechanic": "",
+      "force": "",
+      "primaryMuscles": [
+        "biceps"
+      ],
+      "secondaryMuscles": [],
+      "instructions": [],
+      "images": []
+    },
+    {
+      "id": "custom-hammer-curl-dumbbell",
+      "name": "Hammer Curl (Dumbbell)",
+      "category": "strength",
+      "equipment": "dumbbell",
+      "level": "intermediate",
+      "mechanic": "",
+      "force": "",
+      "primaryMuscles": [
+        "biceps"
+      ],
+      "secondaryMuscles": [],
+      "instructions": [],
+      "images": []
+    },
+    {
+      "id": "custom-rear-delt-reverse-fly-cable",
+      "name": "Rear Delt Reverse Fly (Cable)",
+      "category": "strength",
+      "equipment": "cable",
+      "level": "intermediate",
+      "mechanic": "",
+      "force": "",
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [],
+      "instructions": [],
+      "images": []
+    },
+    {
+      "id": "custom-single-leg-extensions",
+      "name": "Single Leg Extensions",
+      "category": "strength",
+      "equipment": "other",
+      "level": "intermediate",
+      "mechanic": "",
+      "force": "",
+      "primaryMuscles": [
+        "quadriceps"
+      ],
+      "secondaryMuscles": [],
+      "instructions": [],
+      "images": []
+    },
+    {
+      "id": "custom-hip-adduction-machine",
+      "name": "Hip Adduction (Machine)",
+      "category": "strength",
+      "equipment": "machine",
+      "level": "intermediate",
+      "mechanic": "",
+      "force": "",
+      "primaryMuscles": [
+        "glutes"
+      ],
+      "secondaryMuscles": [],
+      "instructions": [],
+      "images": []
+    },
+    {
+      "id": "custom-bulgarian-split-squat-dumbbell",
+      "name": "Bulgarian Split Squat (Dumbbell)",
+      "category": "strength",
+      "equipment": "dumbbell",
+      "level": "intermediate",
+      "mechanic": "",
+      "force": "",
+      "primaryMuscles": [
+        "quadriceps"
+      ],
+      "secondaryMuscles": [],
+      "instructions": [],
+      "images": []
+    }
+  ],
+  "routines": [
+    {
+      "id": "routine-push-1",
+      "name": "Push 1",
+      "notes": "Based on your 2026-10-25 session",
+      "exercises": [
+        {
+          "exerciseId": "custom-incline-bench-press-dumbbell",
+          "exerciseName": "Incline Bench Press (Dumbbell)",
+          "primaryMuscle": "chest",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 34.019,
+              "reps": 10
+            },
+            {
+              "type": "normal",
+              "weight": 38.555,
+              "reps": 5
+            },
+            {
+              "type": "normal",
+              "weight": 38.555,
+              "reps": 4
+            },
+            {
+              "type": "normal",
+              "weight": 34.019,
+              "reps": 9
+            }
+          ]
+        },
+        {
+          "exerciseId": "custom-seated-shoulder-press-machine",
+          "exerciseName": "Seated Shoulder Press (Machine)",
+          "primaryMuscle": "shoulders",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 49.895,
+              "reps": 10
+            },
+            {
+              "type": "normal",
+              "weight": 52.163,
+              "reps": 9
+            },
+            {
+              "type": "normal",
+              "weight": 52.163,
+              "reps": 9
+            }
+          ]
+        },
+        {
+          "exerciseId": "custom-iso-lateral-chest-press-machine",
+          "exerciseName": "Iso-Lateral Chest Press (Machine)",
+          "primaryMuscle": "chest",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 31.751,
+              "reps": 10
+            },
+            {
+              "type": "normal",
+              "weight": 36.287,
+              "reps": 7
+            },
+            {
+              "type": "normal",
+              "weight": 36.287,
+              "reps": 7
+            }
+          ]
+        },
+        {
+          "exerciseId": "custom-lateral-raise-dumbbell",
+          "exerciseName": "Lateral Raise (Dumbbell)",
+          "primaryMuscle": "shoulders",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 10.206,
+              "reps": 15
+            },
+            {
+              "type": "normal",
+              "weight": 10.206,
+              "reps": 15
+            },
+            {
+              "type": "normal",
+              "weight": 10.206,
+              "reps": 15
+            }
+          ]
+        },
+        {
+          "exerciseId": "custom-seated-chest-flys-cable",
+          "exerciseName": "Seated Chest Flys (Cable)",
+          "primaryMuscle": "chest",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 31.751,
+              "reps": 10
+            },
+            {
+              "type": "normal",
+              "weight": 31.751,
+              "reps": 9
+            },
+            {
+              "type": "normal",
+              "weight": 31.751,
+              "reps": 8
+            }
+          ]
+        },
+        {
+          "exerciseId": "Triceps_Pushdown",
+          "exerciseName": "Triceps Pushdown",
+          "primaryMuscle": "triceps",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 81.647,
+              "reps": 10
+            },
+            {
+              "type": "normal",
+              "weight": 81.647,
+              "reps": 11
+            },
+            {
+              "type": "normal",
+              "weight": 81.647,
+              "reps": 11
+            }
+          ]
+        },
+        {
+          "exerciseId": "custom-triceps-extension-cable",
+          "exerciseName": "Triceps Extension (Cable)",
+          "primaryMuscle": "triceps",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 22.68,
+              "reps": 12
+            },
+            {
+              "type": "normal",
+              "weight": 24.948,
+              "reps": 12
+            },
+            {
+              "type": "normal",
+              "weight": 27.216,
+              "reps": 10
+            }
+          ]
+        },
+        {
+          "exerciseId": "custom-shrug-machine",
+          "exerciseName": "Shrug (Machine)",
+          "primaryMuscle": "traps",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 122.47,
+              "reps": 13
+            },
+            {
+              "type": "normal",
+              "weight": 145.15,
+              "reps": 12
+            },
+            {
+              "type": "normal",
+              "weight": 145.15,
+              "reps": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "routine-push-2",
+      "name": "Push 2",
+      "notes": "Based on your 2026-10-22 session",
+      "exercises": [
+        {
+          "exerciseId": "custom-iso-lateral-super-incline-bench-press",
+          "exerciseName": "Iso Lateral Super Incline Bench Press",
+          "primaryMuscle": "chest",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 36.287,
+              "reps": 12
+            },
+            {
+              "type": "normal",
+              "weight": 40.823,
+              "reps": 9
+            },
+            {
+              "type": "normal",
+              "weight": 40.823,
+              "reps": 8
+            }
+          ]
+        },
+        {
+          "exerciseId": "custom-seated-shoulder-press-machine",
+          "exerciseName": "Seated Shoulder Press (Machine)",
+          "primaryMuscle": "shoulders",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 52.163,
+              "reps": 9
+            },
+            {
+              "type": "normal",
+              "weight": 52.163,
+              "reps": 8
+            },
+            {
+              "type": "normal",
+              "weight": 49.895,
+              "reps": 12
+            }
+          ]
+        },
+        {
+          "exerciseId": "custom-seated-chest-flys-cable",
+          "exerciseName": "Seated Chest Flys (Cable)",
+          "primaryMuscle": "chest",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 31.751,
+              "reps": 10
+            },
+            {
+              "type": "normal",
+              "weight": 31.751,
+              "reps": 10
+            },
+            {
+              "type": "normal",
+              "weight": 31.751,
+              "reps": 10
+            }
+          ]
+        },
+        {
+          "exerciseId": "custom-lateral-raise-cable",
+          "exerciseName": "Lateral Raise (Cable)",
+          "primaryMuscle": "shoulders",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 18.144,
+              "reps": 15
+            },
+            {
+              "type": "normal",
+              "weight": 20.412,
+              "reps": 12
+            },
+            {
+              "type": "normal",
+              "weight": 20.412,
+              "reps": 12
+            }
+          ]
+        },
+        {
+          "exerciseId": "custom-triceps-extension-cable",
+          "exerciseName": "Triceps Extension (Cable)",
+          "primaryMuscle": "triceps",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 22.68,
+              "reps": 12
+            },
+            {
+              "type": "normal",
+              "weight": 27.216,
+              "reps": 10
+            },
+            {
+              "type": "normal",
+              "weight": 22.68,
+              "reps": 10
+            }
+          ]
+        },
+        {
+          "exerciseId": "Triceps_Pushdown",
+          "exerciseName": "Triceps Pushdown",
+          "primaryMuscle": "triceps",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 81.647,
+              "reps": 10
+            },
+            {
+              "type": "normal",
+              "weight": 81.647,
+              "reps": 10
+            },
+            {
+              "type": "normal",
+              "weight": 81.647,
+              "reps": 10
+            }
+          ]
+        },
+        {
+          "exerciseId": "custom-decline-bench-press-machine",
+          "exerciseName": "Decline Bench Press (Machine)",
+          "primaryMuscle": "chest",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 56.699,
+              "reps": 9
+            },
+            {
+              "type": "normal",
+              "weight": 56.699,
+              "reps": 9
+            },
+            {
+              "type": "normal",
+              "weight": 56.699,
+              "reps": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "routine-pull-1",
+      "name": "Pull 1",
+      "notes": "Based on your 2026-10-28 session",
+      "exercises": [
+        {
+          "exerciseId": "custom-iso-lateral-high-row-machine",
+          "exerciseName": "Iso-Lateral High Row (Machine)",
+          "primaryMuscle": "lats",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 43.091,
+              "reps": 12
+            },
+            {
+              "type": "normal",
+              "weight": 47.627,
+              "reps": 10
+            },
+            {
+              "type": "normal",
+              "weight": 47.627,
+              "reps": 10
+            }
+          ]
+        },
+        {
+          "exerciseId": "custom-bent-over-row-barbell",
+          "exerciseName": "Bent Over Row (Barbell)",
+          "primaryMuscle": "lats",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 83.915,
+              "reps": 8
+            },
+            {
+              "type": "normal",
+              "weight": 92.986,
+              "reps": 10
+            },
+            {
+              "type": "normal",
+              "weight": 92.986,
+              "reps": 10
+            }
+          ]
+        },
+        {
+          "exerciseId": "custom-ez-bar-biceps-curl",
+          "exerciseName": "EZ Bar Biceps Curl",
+          "primaryMuscle": "biceps",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 40.823,
+              "reps": 10
+            },
+            {
+              "type": "normal",
+              "weight": 40.823,
+              "reps": 10
+            },
+            {
+              "type": "normal",
+              "weight": 40.823,
+              "reps": 10
+            }
+          ]
+        },
+        {
+          "exerciseId": "custom-hammer-curl-cable",
+          "exerciseName": "Hammer Curl (Cable)",
+          "primaryMuscle": "biceps",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 49.895,
+              "reps": 12
+            },
+            {
+              "type": "normal",
+              "weight": 49.895,
+              "reps": 12
+            },
+            {
+              "type": "normal",
+              "weight": 54.431,
+              "reps": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "routine-pull-2",
+      "name": "Pull 2",
+      "notes": "Based on your 2026-10-23 session",
+      "exercises": [
+        {
+          "exerciseId": "custom-lat-pulldown-cable",
+          "exerciseName": "Lat Pulldown (Cable)",
+          "primaryMuscle": "lats",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 92.986,
+              "reps": 7
+            },
+            {
+              "type": "normal",
+              "weight": 92.986,
+              "reps": 7
+            },
+            {
+              "type": "normal",
+              "weight": 92.986,
+              "reps": 7
+            }
+          ]
+        },
+        {
+          "exerciseId": "custom-seated-row-machine",
+          "exerciseName": "Seated Row (Machine)",
+          "primaryMuscle": "lats",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 95.254,
+              "reps": 10
+            },
+            {
+              "type": "normal",
+              "weight": 97.522,
+              "reps": 10
+            },
+            {
+              "type": "normal",
+              "weight": 97.522,
+              "reps": 10
+            }
+          ]
+        },
+        {
+          "exerciseId": "Preacher_Curl",
+          "exerciseName": "Preacher curl (Cable Machine)",
+          "primaryMuscle": "biceps",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 54.431,
+              "reps": 10
+            },
+            {
+              "type": "normal",
+              "weight": 54.431,
+              "reps": 10
+            },
+            {
+              "type": "normal",
+              "weight": 54.431,
+              "reps": 10
+            }
+          ]
+        },
+        {
+          "exerciseId": "custom-seated-incline-curl-dumbbell",
+          "exerciseName": "Seated Incline Curl (Dumbbell)",
+          "primaryMuscle": "biceps",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 14.742,
+              "reps": 12
+            },
+            {
+              "type": "normal",
+              "weight": 14.742,
+              "reps": 12
+            },
+            {
+              "type": "normal",
+              "weight": 14.742,
+              "reps": 12
+            }
+          ]
+        },
+        {
+          "exerciseId": "custom-hammer-curl-dumbbell",
+          "exerciseName": "Hammer Curl (Dumbbell)",
+          "primaryMuscle": "biceps",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 19.278,
+              "reps": 12
+            },
+            {
+              "type": "normal",
+              "weight": 20.412,
+              "reps": 12
+            },
+            {
+              "type": "normal",
+              "weight": 20.412,
+              "reps": 12
+            }
+          ]
+        },
+        {
+          "exerciseId": "custom-rear-delt-reverse-fly-cable",
+          "exerciseName": "Rear Delt Reverse Fly (Cable)",
+          "primaryMuscle": "shoulders",
+          "restSeconds": 90,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 12.474,
+              "reps": 12
+            },
+            {
+              "type": "normal",
+              "weight": 12.474,
+              "reps": 12
+            },
+            {
+              "type": "normal",
+              "weight": 12.474,
+              "reps": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "routine-legs",
+      "name": "Legs",
+      "notes": "Based on your 2026-10-27 session",
+      "exercises": [
+        {
+          "exerciseId": "Seated_Leg_Curl",
+          "exerciseName": "Seated Leg Curl (Machine)",
+          "primaryMuscle": "hamstrings",
+          "restSeconds": 120,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 77.111,
+              "reps": 8
+            },
+            {
+              "type": "normal",
+              "weight": 77.111,
+              "reps": 8
+            },
+            {
+              "type": "normal",
+              "weight": 77.111,
+              "reps": 8
+            }
+          ]
+        },
+        {
+          "exerciseId": "Hack_Squat",
+          "exerciseName": "Hack Squat (Machine)",
+          "primaryMuscle": "quadriceps",
+          "restSeconds": 120,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 122.47,
+              "reps": 6
+            },
+            {
+              "type": "normal",
+              "weight": 145.15,
+              "reps": 7
+            },
+            {
+              "type": "normal",
+              "weight": 145.15,
+              "reps": 6
+            },
+            {
+              "type": "normal",
+              "weight": 145.15,
+              "reps": 6
+            }
+          ]
+        },
+        {
+          "exerciseId": "custom-single-leg-extensions",
+          "exerciseName": "Single Leg Extensions",
+          "primaryMuscle": "quadriceps",
+          "restSeconds": 120,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 40.823,
+              "reps": 10
+            },
+            {
+              "type": "normal",
+              "weight": 40.823,
+              "reps": 11
+            },
+            {
+              "type": "normal",
+              "weight": 40.823,
+              "reps": 10
+            }
+          ]
+        },
+        {
+          "exerciseId": "custom-hip-adduction-machine",
+          "exerciseName": "Hip Adduction (Machine)",
+          "primaryMuscle": "glutes",
+          "restSeconds": 120,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 122.47,
+              "reps": 11
+            },
+            {
+              "type": "normal",
+              "weight": 127.006,
+              "reps": 10
+            },
+            {
+              "type": "normal",
+              "weight": 127.006,
+              "reps": 10
+            }
+          ]
+        },
+        {
+          "exerciseId": "custom-bulgarian-split-squat-dumbbell",
+          "exerciseName": "Bulgarian Split Squat (Dumbbell)",
+          "primaryMuscle": "quadriceps",
+          "restSeconds": 120,
+          "notes": "",
+          "sets": [
+            {
+              "type": "normal",
+              "weight": 34.019,
+              "reps": 10
+            },
+            {
+              "type": "normal",
+              "weight": 34.019,
+              "reps": 8
+            },
+            {
+              "type": "normal",
+              "weight": 34.019,
+              "reps": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

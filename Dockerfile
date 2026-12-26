@@ -16,6 +16,7 @@ RUN cd server && npm ci --omit=dev
 
 COPY server/src ./server/src
 COPY data/exercises.json ./data/exercises.json
+COPY data/default-routines.json ./data/default-routines.json
 COPY --from=client-builder /app/client/dist ./client/dist
 
 ENV NODE_ENV=production

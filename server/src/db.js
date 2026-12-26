@@ -150,89 +150,82 @@ function seedExercises() {
   console.log(`[db] Seeded ${raw.length} exercises from ${seedFile}`);
 }
 
-function seedDefaultRoutines() {
-  const { count } = db.prepare('SELECT COUNT(*) as count FROM routines').get();
-  if (count > 0) return;
-
-  const findEx = (pattern) =>
-    db.prepare('SELECT id, name, primary_muscles FROM exercises WHERE LOWER(name) LIKE ? LIMIT 1').get(pattern);
-
-  const pick = (patterns, sets = 3, reps = 10, weight = 0, restSeconds = 90) => {
-    const out = [];
-    for (const pat of patterns) {
-      const row = findEx(pat);
-      if (row) {
-        const muscles = JSON.parse(row.primary_muscles || '[]');
-        out.push({
-          exerciseId: row.id,
-          exerciseName: row.name,
-          primaryMuscle: muscles[0] || 'other',
-          restSeconds,
-          notes: '',
-          sets: Array.from({ length: sets }, () => ({ type: 'normal', weight, reps }))
-        });
-      }
-    }
-    return out;
-  };
-
-  const now = Date.now();
-  const starterRoutines = [
-    {
-      id: 'starter-push-day',
-      name: 'Push Day (Chest, Shoulders, Triceps)',
-      notes: 'Focus on controlled eccentric and full range of motion.',
-      exercises: pick([
-        'barbell bench press - medium grip',
-        'incline dumbbell press',
-        'dumbbell shoulder press',
-        'side lateral raise',
-        'triceps pushdown'
-      ], 3, 10, 0, 90)
-    },
-    {
-      id: 'starter-pull-day',
-      name: 'Pull Day (Back & Biceps)',
-      notes: 'Pull with elbows and squeeze at peak contraction.',
-      exercises: pick([
-        'bent over barbell row',
-        'wide-grip lat pulldown',
-        'seated cable rows',
-        'face pull',
-        'barbell curl'
-      ], 3, 10, 0, 90)
-    },
-    {
-      id: 'starter-leg-day',
-      name: 'Leg Day (Quads, Hamstrings, Calves)',
-      notes: 'Brace core on compound lifts.',
-      exercises: pick([
-        'barbell squat',
-        'romanian deadlift',
-        'leg press',
-        'lying leg curls',
-        'standing calf raises'
-      ], 3, 10, 0, 120)
-    }
+function getDefaultRoutinesFile() {
+  const candidates = [
+    path.join(DATA_DIR, 'default-routines.json'),
+    path.resolve(__dirname, '../../data/default-routines.json'),
+    path.resolve(__dirname, '../data/default-routines.json')
   ];
+  return candidates.find((p) => fs.existsSync(p));
+}
 
-  const insert = db.prepare(`
-    INSERT OR IGNORE INTO routines (id, name, notes, exercises, deleted, created_at, updated_at)
+function seedDefaultRoutines() {
+  const existing = db.prepare('SELECT id FROM routines WHERE deleted = 0').all().map((r) => r.id);
+  const legacyStarters = new Set(['starter-push-day', 'starter-pull-day', 'starter-leg-day']);
+  const onlyLegacyStarters =
+    existing.length > 0 && existing.every((id) => legacyStarters.has(id));
+
+  if (existing.length > 0 && !onlyLegacyStarters) return;
+
+  const seedFile = getDefaultRoutinesFile();
+  if (!seedFile) return;
+
+  const { customExercises = [], routines = [] } = JSON.parse(fs.readFileSync(seedFile, 'utf-8'));
+  const now = Date.now();
+
+  const insertEx = db.prepare(`
+    INSERT OR IGNORE INTO exercises (
+      id, name, category, equipment, level, mechanic, force,
+      primary_muscles, secondary_muscles, instructions, images, is_custom, deleted, updated_at
+    ) VALUES (
+      @id, @name, @category, @equipment, @level, @mechanic, @force,
+      @primary_muscles, @secondary_muscles, @instructions, @images, 1, 0, @updated_at
+    )
+  `);
+
+  const insertRoutine = db.prepare(`
+    INSERT OR REPLACE INTO routines (id, name, notes, exercises, deleted, created_at, updated_at)
     VALUES (@id, @name, @notes, @exercises, 0, @created_at, @updated_at)
   `);
 
-  for (const r of starterRoutines) {
-    if (r.exercises.length > 0) {
-      insert.run({
+  const applySeed = db.transaction(() => {
+    for (const ex of customExercises) {
+      insertEx.run({
+        id: ex.id,
+        name: ex.name,
+        category: ex.category || 'strength',
+        equipment: ex.equipment || 'other',
+        level: ex.level || 'intermediate',
+        mechanic: ex.mechanic || '',
+        force: ex.force || '',
+        primary_muscles: JSON.stringify(ex.primaryMuscles || []),
+        secondary_muscles: JSON.stringify(ex.secondaryMuscles || []),
+        instructions: JSON.stringify(ex.instructions || []),
+        images: JSON.stringify(ex.images || []),
+        updated_at: now
+      });
+    }
+
+    if (onlyLegacyStarters) {
+      db.prepare(
+        "UPDATE routines SET deleted = 1, updated_at = ? WHERE id IN ('starter-push-day', 'starter-pull-day', 'starter-leg-day')"
+      ).run(now);
+    }
+
+    for (const r of routines) {
+      insertRoutine.run({
         id: r.id,
         name: r.name,
-        notes: r.notes,
-        exercises: JSON.stringify(r.exercises),
+        notes: r.notes || '',
+        exercises: JSON.stringify(r.exercises || []),
         created_at: now,
         updated_at: now
       });
     }
-  }
+  });
+
+  applySeed();
+  console.log(`[db] Seeded ${routines.length} default routines from ${seedFile}`);
 }
 
 function seedDefaultSettings() {
