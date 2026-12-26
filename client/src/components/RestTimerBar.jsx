@@ -14,7 +14,7 @@ export default function RestTimerBar({ remaining, total, onAdjust, onSkip }) {
   const pct = total > 0 ? Math.min(100, Math.round((remaining / total) * 100)) : 0;
 
   return (
-    <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-md rounded-2xl bg-slate-900 border border-blue-500/40 shadow-2xl shadow-blue-950/60 overflow-hidden">
+    <div className="fixed bottom-safe left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-md rounded-2xl bg-slate-900 border border-blue-500/40 shadow-2xl shadow-blue-950/60 overflow-hidden">
       <div className="h-1 bg-slate-800">
         <div
           className="h-full bg-blue-500 transition-all duration-1000 ease-linear"

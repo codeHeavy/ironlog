@@ -72,20 +72,22 @@ export default function RoutineEditor() {
 
   return (
     <div className="min-h-screen bg-[#0b0f19] text-slate-100 max-w-xl mx-auto pb-24">
-      <header className="sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-[#0b0f19]/95 backdrop-blur border-b border-slate-800">
-        <button
-          onClick={() => navigate(-1)}
-          className="inline-flex items-center gap-1.5 text-sm text-slate-300 hover:text-white"
-        >
-          <ArrowLeft className="w-4 h-4" /> Back
-        </button>
-        <h1 className="text-sm font-semibold text-white">{existing ? 'Edit Routine' : 'Create Routine'}</h1>
-        <button
-          onClick={handleSave}
-          className="rounded-xl bg-blue-600 hover:bg-blue-500 px-3.5 py-1.5 text-xs font-semibold text-white"
-        >
-          Save
-        </button>
+      <header className="sticky top-0 z-30 pt-safe bg-[#0b0f19]/95 backdrop-blur border-b border-slate-800">
+        <div className="flex items-center justify-between px-4 py-3">
+          <button
+            onClick={() => navigate(-1)}
+            className="inline-flex items-center gap-1.5 text-sm text-slate-300 hover:text-white"
+          >
+            <ArrowLeft className="w-4 h-4" /> Back
+          </button>
+          <h1 className="text-sm font-semibold text-white">{existing ? 'Edit Routine' : 'Create Routine'}</h1>
+          <button
+            onClick={handleSave}
+            className="rounded-xl bg-blue-600 hover:bg-blue-500 px-3.5 py-1.5 text-xs font-semibold text-white"
+          >
+            Save
+          </button>
+        </div>
       </header>
 
       <div className="p-4 space-y-5">

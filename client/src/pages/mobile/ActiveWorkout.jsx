@@ -80,7 +80,7 @@ export default function ActiveWorkout() {
     const { record, achievements, workoutNumber } = celebration;
     const hasHighlights = achievements.prs.length > 0 || achievements.improvements.length > 0;
     return (
-      <div className="min-h-screen bg-[#0b0f19] text-slate-100 max-w-xl mx-auto flex flex-col items-center justify-center p-5">
+      <div className="min-h-screen bg-[#0b0f19] text-slate-100 max-w-xl mx-auto flex flex-col items-center justify-center p-5 pt-safe pb-safe">
         <div className="w-full rounded-3xl bg-gradient-to-b from-slate-900 via-slate-900 to-[#0d1424] border border-slate-800 p-6 space-y-6 shadow-2xl">
           <div className="text-center space-y-3">
             <div className="relative mx-auto w-20 h-20 rounded-3xl bg-gradient-to-br from-amber-400/25 via-emerald-500/20 to-blue-500/25 border border-amber-400/40 flex items-center justify-center shadow-lg shadow-amber-500/10">
@@ -289,7 +289,7 @@ export default function ActiveWorkout() {
 
   return (
     <div className="min-h-screen bg-[#0b0f19] text-slate-100 max-w-xl mx-auto pb-32">
-      <header className="sticky top-0 z-30 bg-[#0b0f19]/95 backdrop-blur border-b border-slate-800/90">
+      <header className="sticky top-0 z-30 pt-safe bg-[#0b0f19]/95 backdrop-blur border-b border-slate-800/90">
         <div className="flex items-center justify-between px-4 py-3">
           <button
             onClick={() => navigate('/')}

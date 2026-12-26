@@ -28,31 +28,33 @@ export default function MobileLayout() {
 
   return (
     <div className="min-h-screen bg-[#0b0f19] text-slate-100 flex flex-col max-w-xl mx-auto border-x border-slate-900/80">
-      <header className="sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-[#0b0f19]/90 backdrop-blur-md border-b border-slate-800/70">
-        <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center shadow-md shadow-blue-600/30">
-            <Dumbbell className="w-4 h-4 text-white" />
+      <header className="sticky top-0 z-30 pt-safe bg-[#0b0f19]/90 backdrop-blur-md border-b border-slate-800/70">
+        <div className="flex items-center justify-between px-4 py-3">
+          <div className="flex items-center gap-2">
+            <div className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center shadow-md shadow-blue-600/30">
+              <Dumbbell className="w-4 h-4 text-white" />
+            </div>
+            <span className="font-bold tracking-tight text-white">IronLog</span>
           </div>
-          <span className="font-bold tracking-tight text-white">IronLog</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <TimerButton />
-          <SyncBadge />
-          <NavLink
-            to="/dashboard"
-            className="rounded-lg bg-slate-800/90 hover:bg-slate-700 px-2.5 py-1 text-xs font-medium text-slate-200 transition"
-          >
-            Dashboard
-          </NavLink>
+          <div className="flex items-center gap-2">
+            <TimerButton />
+            <SyncBadge />
+            <NavLink
+              to="/dashboard"
+              className="rounded-lg bg-slate-800/90 hover:bg-slate-700 px-2.5 py-1 text-xs font-medium text-slate-200 transition"
+            >
+              Dashboard
+            </NavLink>
+          </div>
         </div>
       </header>
 
-      <main className="flex-1 px-4 pt-4 pb-28">
+      <main className={`flex-1 px-4 pt-4 ${activeWorkout ? 'pb-main-active-safe' : 'pb-main-safe'}`}>
         <Outlet />
       </main>
 
       {activeWorkout && (
-        <div className="fixed bottom-[68px] left-1/2 -translate-x-1/2 z-30 w-[calc(100%-1.5rem)] max-w-[calc(36rem-1.5rem)]">
+        <div className="fixed bottom-above-nav left-1/2 -translate-x-1/2 z-30 w-[calc(100%-1.5rem)] max-w-[calc(36rem-1.5rem)]">
           <button
             onClick={() => navigate('/workout/active')}
             className="w-full flex items-center justify-between rounded-2xl bg-blue-600 px-4 py-3 text-left shadow-xl shadow-blue-950/60 hover:bg-blue-500 transition cursor-pointer"

@@ -149,7 +149,7 @@ export function TimerProvider({ children }) {
       {!open && running && (
         <button
           onClick={() => setOpen(true)}
-          className="fixed top-14 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-indigo-600 hover:bg-indigo-500 px-3.5 py-1.5 text-xs font-bold text-white shadow-lg shadow-indigo-950/60 cursor-pointer"
+          className="fixed top-below-header right-4 z-40 inline-flex items-center gap-2 rounded-full bg-indigo-600 hover:bg-indigo-500 px-3.5 py-1.5 text-xs font-bold text-white shadow-lg shadow-indigo-950/60 cursor-pointer"
         >
           <Timer className="w-3.5 h-3.5 animate-pulse" />
           <span className="tabular-nums">{formatClock(displaySeconds)}</span>
@@ -158,7 +158,7 @@ export function TimerProvider({ children }) {
 
       {open && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 p-0 sm:p-4">
-          <div className="w-full max-w-sm rounded-t-2xl sm:rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden">
+          <div className="w-full max-w-sm rounded-t-2xl sm:rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden pb-safe">
             <div className="flex items-center justify-between px-4 py-3.5 border-b border-slate-800">
               <div className="flex items-center gap-2">
                 <Timer className="w-4 h-4 text-indigo-400" />

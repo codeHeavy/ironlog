@@ -24,7 +24,7 @@ export default function DashboardLayout() {
 
   return (
     <div className="min-h-screen bg-[#070b14] text-slate-100 flex flex-col lg:flex-row">
-      <aside className="w-full lg:w-64 shrink-0 bg-[#0b1120] border-b lg:border-b-0 lg:border-r border-slate-800/80 flex flex-col">
+      <aside className="w-full lg:w-64 shrink-0 pt-safe bg-[#0b1120] border-b lg:border-b-0 lg:border-r border-slate-800/80 flex flex-col">
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800/80">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-600/25">
